@@ -22,4 +22,9 @@
     <loc>https://techvalleyfiltration.com/about.html</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://techvalleyfiltration.com/privacy.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>
