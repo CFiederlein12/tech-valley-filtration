@@ -899,7 +899,7 @@
                     </div>
 
                     <div class="sidebar-card">
-                        <h3>Prefer to Call?</h3>
+                        <h3>Prefer to Call or Text?</h3>
                         <div class="contact-lines">
                             <div class="contact-line">
                                 <div class="contact-line-icon"><svg class="tvf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
@@ -915,12 +915,15 @@
                                     <a href="mailto:Service@techvalleyfiltration.com">Service@techvalleyfiltration.com</a>
                                 </div>
                             </div>
-                            <div class="contact-line">
+                            <div class="contact-line" data-tto-unit>
                                 <div class="contact-line-icon"><svg class="tvf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg></div>
                                 <div class="contact-line-text">
-                </div>
-                <p style="color: var(--t-ink2); font-size: 0.8rem; margin-top: 1.5rem; font-weight: 300;">Or use the <strong>Quick Quote</strong> tab — we'll respond with pricing and confirm your order from there.</p>
-            </div>
+                                    <span>Text</span>
+                                    <a href="sms:+18885482094?&amp;body=START" data-tto="quote_card">(888) 548-2094</a>
+                                </div>
+                            </div>
+                            <a class="tto-btn tto-side-btn" href="sms:+18885482094?&amp;body=START" data-tto="quote_card" data-tto-unit><svg class="tto-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg> Text to Order</a>
+                            <p class="tto-fine" data-tto-fine data-tto-unit></p>
         </div>
     </div>
     </div>
@@ -955,22 +958,6 @@
     </div>
     <p class="tvf-base">© 2026 Tech Valley Filtration, LLC. All rights reserved.</p>
   </div></footer>
-    <style>
-    .sms-float-btn {
-        position: fixed; bottom: 1.5rem; right: 1.5rem;
-        background: var(--t-green); color: var(--t-green-ink); text-decoration: none;
-        padding: 0.85rem 1.4rem; border-radius: 50px;
-        font-family:'Hanken Grotesk',system-ui,sans-serif; font-weight: 600; font-size: 0.95rem;
-        display: flex; align-items: center; gap: 0.5rem;
-        box-shadow: 0 4px 20px rgba(5,150,105,0.45); z-index: 9999;
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .sms-float-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(5,150,105,0.55); }
-    @media (max-width: 768px) {
-        .sms-float-btn span { display: none; }
-        .sms-float-btn { width: 56px; height: 56px; border-radius: 50%; justify-content: center; font-size: 1.4rem; padding: 0; }
-    }
-    </style>
 
     <script>
         // Mobile nav
@@ -1832,6 +1819,11 @@
         }
     </script>
 
+<!-- Text to Order: floating on desktop, a bottom bar on phones. Styles in tvf-theme.css; the short line beside it comes from tvf.js -->
+<aside class="tto-dock" aria-label="Text to order" data-tto-unit>
+  <a class="tto-btn" href="sms:+18885482094?&amp;body=START" data-tto="floating"><svg class="tto-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg> Text to Order <span class="tto-num">(888) 548-2094</span></a>
+  <p class="tto-fine" data-tto-fine></p>
+</aside>
 <script src="tvf.js"></script>
 </body>
 </html>

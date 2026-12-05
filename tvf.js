@@ -88,6 +88,33 @@
   document.querySelectorAll('.page-hero').forEach(function(h){var c=document.createElement('canvas');c.className='tvf-motes';c.setAttribute('aria-hidden','true');h.appendChild(c);motes(c,-.25,.5)});
 })();
 
+// ---- Text to Order (tvfTextToOrder) ----
+// TTO_FINE is the one place for the short line beside every Text to Order button (dock, home contact row, Quote card).
+// Change the wording here and every page picks it up.
+(function(){
+  var TTO_FINE='Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="sms-optin.html">Text terms</a> · <a href="privacy.html">Privacy policy</a>';
+  var root=document.documentElement;
+  [].forEach.call(document.querySelectorAll('[data-tto-fine]'),function(p){p.innerHTML=TTO_FINE});
+  root.classList.add('tto-on'); // Text to Order buttons show only once their short line is in place
+  var dock=document.querySelector('.tto-dock');
+  if(dock){
+    // phones: the page gets bottom padding equal to the bar's height, so the footer's last lines stay visible
+    var pad=function(){root.style.setProperty('--tto-h',dock.offsetHeight+'px')};pad();
+    if('ResizeObserver' in window)new ResizeObserver(pad).observe(dock);else window.addEventListener('resize',pad);
+    // home: the dock waits until the hero's product picker (bottom right) has scrolled away
+    var pick=document.querySelector('.hero .pick');
+    if(pick&&'IntersectionObserver' in window){if(window.innerWidth>700)dock.classList.add('tto-wait');
+      new IntersectionObserver(function(e){dock.classList.toggle('tto-wait',e[0].isIntersecting&&window.innerWidth>700)}).observe(pick)}
+    // phones: tuck the bar away while a form field has focus
+    document.addEventListener('focusin',function(e){if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))root.classList.add('tto-typing')});
+    document.addEventListener('focusout',function(){root.classList.remove('tto-typing')});
+  }
+  // GA4: each tap on a text link is one text_to_order_click event; link_location comes from the link's data-tto
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="sms:"]');
+    if(!a||typeof gtag!=='function')return;
+    gtag('event','text_to_order_click',{link_location:a.getAttribute('data-tto')||'page_link',link_url:a.getAttribute('href')})});
+})();
+
 // ---- Subtle scroll animations (skipped when the visitor prefers reduced motion) ----
 (function(){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;

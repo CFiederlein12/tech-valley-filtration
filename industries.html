@@ -566,22 +566,6 @@
         .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
     }
 
-    /* SMS float button */
-    .sms-float-btn {
-        position: fixed; bottom: 1.5rem; right: 1.5rem;
-        background: var(--t-green); color: var(--t-green-ink); text-decoration: none;
-        padding: 0.85rem 1.4rem; border-radius: 50px;
-        font-family:'Hanken Grotesk',system-ui,sans-serif; font-weight: 700; font-size: 0.9rem;
-        display: flex; align-items: center; gap: 0.5rem;
-        box-shadow: 0 4px 20px rgba(5,150,105,0.45); z-index: 9999;
-        transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-        letter-spacing: 0.01em;
-    }
-    .sms-float-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 32px rgba(5,150,105,0.6); background: var(--t-green-hi); }
-    @media (max-width: 768px) {
-        .sms-float-btn span { display: none; }
-        .sms-float-btn { width: 56px; height: 56px; border-radius: 50%; justify-content: center; font-size: 1.4rem; padding: 0; }
-    }
 </style>
 <link rel="canonical" href="https://techvalleyfiltration.com/industries.html">
 <link rel="icon" type="image/png" href="ImageAssets/logo-transparent.png">
@@ -1358,6 +1342,11 @@
         }
     </script>
 
+<!-- Text to Order: floating on desktop, a bottom bar on phones. Styles in tvf-theme.css; the short line beside it comes from tvf.js -->
+<aside class="tto-dock" aria-label="Text to order" data-tto-unit>
+  <a class="tto-btn" href="sms:+18885482094?&amp;body=START" data-tto="floating"><svg class="tto-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg> Text to Order <span class="tto-num">(888) 548-2094</span></a>
+  <p class="tto-fine" data-tto-fine></p>
+</aside>
 <script src="tvf.js"></script>
 </body>
 </html>
